@@ -1,0 +1,44 @@
+{
+    "name": "webgraphe/phlux-generator",
+    "description": "Generates webgraphe/phlux DataTransferObject models from OpenAPI specs",
+    "type": "library",
+    "version": "0.1.0",
+    "require": {
+        "webgraphe/phlux": "^0.4.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0.0"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Webgraphe\\PhluxGenerator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Webgraphe\\PhluxGenerator\\": "tests/"
+        }
+    },
+    "scripts": {
+        "ci-tests": [
+            "php vendor/bin/phpunit --fail-on-all-issues --testsuite \"CI\""
+        ],
+        "ci-tests-with-coverage": [
+            "php -dxdebug.mode=coverage vendor/bin/phpunit --fail-on-all-issues --testsuite \"CI\" --coverage-text"
+        ],
+        "ci-static-analysis": [
+            "vendor/bin/phpstan --configuration=phpstan.src.neon.dist --no-progress"
+        ],
+        "ci-checks": [
+            "@ci-tests-with-coverage",
+            "@ci-static-analysis"
+        ]
+    },
+    "authors": [
+        {
+            "name": "Jean-Philippe Léveillé",
+            "email": "jpleveille@gmail.com"
+        }
+    ]
+}
